@@ -16,6 +16,7 @@
   <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
   <symbol id="folder" viewBox="0 0 24 24"><path d="M3 19a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h6l2 3h9a1 1 0 0 1 1 1v2M3 19h16.5a1 1 0 0 0 1-.8l2-7a1 1 0 0 0-1-1.2H6a1 1 0 0 0-1 .8Z"/></symbol>
   <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="chain" viewBox="0 0 24 24"><path d="m10 13 4-4m-5 0 4-4a4.95 4.95 0 1 1 7 7l-4 4m-1-1-4 4a4.95 4.95 0 1 1-7-7l4-4"/></symbol>
   <symbol id="back" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
   <symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
   <symbol id="shield" viewBox="0 0 24 24"><path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5L12 2Z"/><path d="m8.8 11.5 2.2 2.2 4.5-4.5"/></symbol>
@@ -58,7 +59,10 @@
         </svg>
         <h2 data-si="ඔබේ කොමික් ගොනු මෙතැනට අදින්න">Drag &amp; drop your comic here</h2>
         <p class="formats" data-si="JPG, PNG, PDF, WebP, CBZ සහ තවත් වර්ග">JPG, PNG, PDF, WebP, CBZ &amp; more</p>
-        <button class="primary" id="browse"><svg><use href="#folder"/></svg><span data-si="ගොනු තෝරන්න">Choose files</span></button>
+        <div class="import-actions">
+          <button class="primary" id="browse"><svg><use href="#folder"/></svg><span data-si="ගොනු තෝරන්න">Choose files</span></button>
+          <button class="outline" id="from-link" aria-haspopup="dialog"><svg><use href="#chain"/></svg><span data-si="සබැඳියකින්">From link</span></button>
+        </div>
       </div>
       <button class="sample plain" id="sample"><svg><use href="#book"/></svg><span data-si="උදාහරණයක් උත්සාහ කරන්න">Try a sample comic</span><svg class="small"><use href="#arrow"/></svg></button>
     </div>
@@ -122,12 +126,35 @@
   </section>
 </main>
 <footer><svg><use href="#shield"/></svg><span data-si="ඔබේ ගොනු මෙම පරිගණකයේම පවතී.">Your files stay on this device</span></footer>
+<dialog id="links" aria-labelledby="links-title">
+  <button class="square exit" aria-label="Close"><svg><use href="#close"/></svg></button>
+  <h2 id="links-title" data-si="සබැඳියකින් විවෘත කරන්න">Import from a link</h2>
+  <form id="link-form">
+    <label for="link-address" data-si="වෙබ් පිටුවක, රූපයක හෝ PDF ගොනුවක සබැඳිය">Website, image or PDF link</label>
+    <div class="link-field">
+      <input id="link-address" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://…" required autofocus>
+      <button class="outline" id="find-images" data-si="රූප සොයන්න">Find images</button>
+    </div>
+    <p class="link-hint" data-si="ඔබේ බ්‍රවුසරය අදාළ අඩවියට සෘජුවම සම්බන්ධ වේ. සමහර අඩවි රූප ලබා ගැනීමට ඉඩ නොදේ.">Your browser contacts the site directly. Some sites block imports.</p>
+    <button type="button" class="plain" id="example-link"><span data-si="උදාහරණ සබැඳියක් උත්සාහ කරන්න">Try an example link</span><svg class="small"><use href="#arrow"/></svg></button>
+  </form>
+  <p id="link-status" role="status"></p>
+  <div id="link-fallback" hidden>
+    <p data-si="රූප සුරකින්න හෝ පිටුව PDF ලෙස මුද්‍රණය කර මෙතැනින් ගොනු තෝරන්න. පිටපත් කළ රූපයක් මෙහි ඇලවීමටත් පුළුවන්.">Save the images or print the page to PDF, then choose the files here. You can also paste a copied image.</p>
+    <button class="outline" id="link-files"><svg><use href="#folder"/></svg><span data-si="ගොනු තෝරන්න">Choose files</span></button>
+  </div>
+  <div id="link-results" hidden>
+    <label id="select-row"><input id="link-all" type="checkbox"><span data-si="සියල්ල තෝරන්න">Select all</span></label>
+    <div id="link-previews"></div>
+    <button class="primary" id="link-translate"><span data-si="තෝරාගත් ගොනු පරිවර්තනය කරන්න">Translate selected</span> <span id="link-count"></span><svg class="small"><use href="#arrow"/></svg></button>
+  </div>
+</dialog>
 <dialog id="guide">
   <button class="square exit" aria-label="Close"><svg><use href="#close"/></svg></button>
   <h2 data-si="භාවිත කරන ආකාරය">How it works</h2>
   <ol>
     <li><b data-si="ඉංග්‍රීසි කොමික් එකක් තෝරන්න">Choose an English comic</b>
-      <p data-si="JPG, PNG, PDF, WebP, AVIF, BMP, GIF හෝ CBZ ගොනු තෝරන්න. ගොනුවකට උපරිම 100 MB. එකවර පිටු 200 දක්වා.">Drop in images or a PDF. You can also open WebP, AVIF, BMP, GIF and CBZ files. Up to 100 MB per file and 200 pages per batch.</p></li>
+      <p data-si="ගොනු තෝරන්න හෝ සබැඳියකින් වෙබ් පිටුවක්, රූපයක් හෝ PDF ගොනුවක් විවෘත කරන්න. ගොනුවකට උපරිම 100 MB. එකවර පිටු 200 දක්වා.">Drop in images or a PDF, or use From link to select images on a public page. You can also open WebP, AVIF, BMP, GIF and CBZ files. Up to 100 MB per file and 200 pages per batch.</p></li>
     <li><b data-si="සිංහල පරිවර්තනය බලන්න">Review the Sinhala translation</b>
       <p data-si="කතා බුබුළු ස්වයංක්‍රීයව පරිවර්තනය වේ. වැරදි වචන නිවැරදි කර නැවත පරිවර්තනය කරන්න. මඟ හැරුණු බුබුළු එක් කරන්න.">Katha reads and translates the dialogue automatically on your computer. Check tricky lettering, correct the English and translate it again, or edit the Sinhala directly. Draw a box to add any missed dialogue.</p></li>
     <li><b data-si="ඔබේ කොමික් එක සුරකින්න">Save your comic</b>

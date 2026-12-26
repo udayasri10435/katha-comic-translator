@@ -45,11 +45,14 @@ export function groupLines(lines) {
     for (const group of groups) {
       const prev = group.at(-1);
       const height = (prev.h+line.h)/2, gap = line.cy-prev.cy;
-      if (gap <= .48*height || gap >= 1.55*height ||
+      const offset = Math.abs(line.x+line.r-prev.x-prev.r)/2;
+      // A centered sentence can have wider leading inside a single balloon.
+      const continued = offset < .55*height && Math.abs(prev.h-line.h) < .3*height &&
+        !/[.!?…]["')\]]*$/.test(prev.text.trim());
+      if (gap <= .48*height || gap >= (continued ? 1.9 : 1.55)*height ||
           Math.max(prev.h,line.h) > 2*Math.min(prev.h,line.h)) continue;
       const overlap = Math.min(prev.r,line.r) - Math.max(prev.x,line.x);
       if (overlap < .42*Math.min(prev.r-prev.x,line.r-line.x)) continue;
-      const offset = Math.abs(line.x+line.r-prev.x-prev.r)/2;
       if (offset > 1.8*height && Math.abs(line.x-prev.x) > height) continue;
       if (gap+offset/2 < distance) {
         best = group;

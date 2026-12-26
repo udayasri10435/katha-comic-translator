@@ -1,6 +1,7 @@
 import { createBackend } from './backend.js';
 import { sampleFile, exportBook, ready } from './render.js';
 import { Editor } from './editor.js';
+import { setupLinks } from './links.js';
 
 const $ = key => document.getElementById(key);
 let language = localStorage.getItem('katha-language') === 'si' ? 'si' : 'en';
@@ -145,11 +146,14 @@ $('files').onchange = e => {
   e.target.value = '';
   if (files.length) openBook(files).catch(report);
 };
-$('dropzone').onclick = e => { if (e.target !== $('files')) $('files').click(); };
+$('dropzone').onclick = e => {
+  if (e.target !== $('files') && !e.target.closest('#from-link')) $('files').click();
+};
+setupLinks({t, openBook: files => openBook(files).catch(report)});
 $('sample').onclick = () => openBook().catch(report);
 window.addEventListener('dragover', e => {
   e.preventDefault();
-  if (!book && !job) $('dropzone').classList.add('over');
+  if (!book && !job && !document.querySelector('dialog[open]')) $('dropzone').classList.add('over');
 });
 window.addEventListener('dragleave', e => {
   if (!e.relatedTarget) $('dropzone').classList.remove('over');
@@ -157,7 +161,7 @@ window.addEventListener('dragleave', e => {
 window.addEventListener('drop', e => {
   e.preventDefault();
   $('dropzone').classList.remove('over');
-  if (e.dataTransfer.files.length) openBook(Array.from(e.dataTransfer.files)).catch(report);
+  if (e.dataTransfer.files.length && !document.querySelector('dialog[open]')) openBook(Array.from(e.dataTransfer.files)).catch(report);
 });
 
 async function retranslate(texts) {
