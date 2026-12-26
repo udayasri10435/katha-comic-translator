@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Katha! – English to Sinhala Comic Translator</title>
+  <link rel="icon" href="./mark.svg">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="./bangers.woff2">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></symbol>
+  <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.6"/><ellipse cx="12" cy="12" rx="4.5" ry="9.6"/><path d="M2.5 12h19"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="folder" viewBox="0 0 24 24"><path d="M3 19a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h6l2 3h9a1 1 0 0 1 1 1v2M3 19h16.5a1 1 0 0 0 1-.8l2-7a1 1 0 0 0-1-1.2H6a1 1 0 0 0-1 .8Z"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="back" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+  <symbol id="shield" viewBox="0 0 24 24"><path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5L12 2Z"/><path d="m8.8 11.5 2.2 2.2 4.5-4.5"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 16v4h18v-4"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+  <symbol id="bin" viewBox="0 0 24 24"><path d="M3 6h18m-12 0V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></symbol>
+  <symbol id="sparkle" viewBox="0 0 50 60"><path fill="#ffda38" stroke="#141415" stroke-linejoin="round" stroke-width="3" d="M24 2Q22 27 2 30 22 32 26 58 26 34 48 29 28 28 24 2Z"/></symbol>
+  <symbol id="again" viewBox="0 0 24 24"><path d="M4 11a8 8 0 0 1 14-4l2 3m0-6v6h-6m6 3a8 8 0 0 1-14 4l-2-3m0 6v-6h6"/></symbol>
+</svg>
+<header>
+  <nav>
+    <a href="./" class="brand" aria-label="Katha home"><img src="./mark.svg" width="49" height="46" alt="">Katha!</a>
+    <div class="nav-actions">
+      <button id="help" class="plain"><svg><use href="#book"/></svg><span data-si="භාවිත කරන ආකාරය">How it works</span></button>
+      <div class="menu-wrap">
+        <button id="language" class="outline menu-button" aria-expanded="false" aria-controls="lang-menu"><svg><use href="#globe"/></svg><span data-si="සිංහල">English</span><svg class="small"><use href="#down"/></svg></button>
+        <div id="lang-menu" class="menu" hidden>
+          <button data-lang="en" lang="en">English</button>
+          <button data-lang="si" lang="si">සිංහල</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>
+<main>
+  <section id="home">
+    <div class="introduction">
+      <h1 class="english-title" lang="en">Translate comics<br>into <span>Sinhala<svg viewBox="0 0 315 31" preserveAspectRatio="none" aria-hidden="true"><path d="M1 21Q98 -3 309 6L294 12 315 16 284 18 298 22Q144 13 11 30L21 25 1 26Z" fill="#ffcf18"/></svg></span><svg class="rays" viewBox="0 0 64 62" aria-hidden="true"><path d="M3 31 12 2l7 3L9 32ZM18 38 44 10l6 7-27 24ZM28 49l32-9 2 8-33 6Z"/></svg></h1>
+      <h1 class="sinhala-title" lang="si">කොමික් කතා<br><span>සිංහලට</span> හරවන්න</h1>
+      <p class="subtitle" data-si="ඉංග්‍රීසි කොමික් එකක් ඇතුළත් කර, එහි කතා බුබුළු තුළම සිංහලෙන් කියවන්න.">Upload an English comic and read it in Sinhala, right inside the speech bubbles.</p>
+      <div id="dropzone">
+        <input type="file" multiple hidden id="files" accept=".jpg,.jpeg,.png,.webp,.pdf,.bmp,.gif,.avif,.cbz,.zip">
+        <svg class="upload-art" viewBox="0 0 90 69" aria-hidden="true">
+          <g stroke="currentColor" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M32 51H24C4 51 3 21 23 20 30-3 62-2 68 21c19 0 21 30-1 30H56" fill="#151515" transform="translate(2 3)"/>
+            <path d="M33 51H24C4 51 3 21 23 20 30-3 62-2 68 21c19 0 21 30-1 30H56" fill="#fff"/>
+            <path d="M38 64V42H28l16-17 17 17H51v22Z" fill="#ffda38"/>
+            <path d="M5 8 11 14M2 21l4 1M16 3l2 6m59 5 6-6m-1 13 6-1" stroke-width="3"/>
+          </g>
+        </svg>
+        <h2 data-si="ඔබේ කොමික් ගොනු මෙතැනට අදින්න">Drag &amp; drop your comic here</h2>
+        <p class="formats" data-si="JPG, PNG, PDF, WebP, CBZ සහ තවත් වර්ග">JPG, PNG, PDF, WebP, CBZ &amp; more</p>
+        <button class="primary" id="browse"><svg><use href="#folder"/></svg><span data-si="ගොනු තෝරන්න">Choose files</span></button>
+      </div>
+      <button class="sample plain" id="sample"><svg><use href="#book"/></svg><span data-si="උදාහරණයක් උත්සාහ කරන්න">Try a sample comic</span><svg class="small"><use href="#arrow"/></svg></button>
+    </div>
+    <div class="artwork" aria-label="Sample comic showing Let's go in English and Sinhala">
+      <div class="halftone"></div>
+      <div class="poster">
+        <div class="comic">
+          <img src="./adventure.png" alt="A young explorer and her cat racing into the jungle" id="art">
+          <div class="top-words" lang="en">Let's go!</div>
+          <div class="bottom-words" lang="si">අපි යමු!</div>
+        </div>
+      </div>
+      <svg class="shine shine1"><use href="#sparkle"/></svg>
+      <svg class="shine shine2"><use href="#sparkle"/></svg>
+      <svg class="shine shine3"><use href="#sparkle"/></svg>
+      <svg class="curl" viewBox="0 0 105 180" aria-hidden="true"><path d="M5 6C115 32 63 127 47 83 31 45 138 75 31 163M34 129l-8 40 40-10" stroke="#171615" stroke-width="6.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg>
+    </div>
+  </section>
+  <section id="work" hidden>
+    <div class="toolbar">
+      <button class="plain" id="restart"><svg><use href="#back"/></svg><span data-si="නව කොමික් එකක්">New comic</span></button>
+      <div class="pager">
+        <button id="prev" class="square" aria-label="Previous page"><svg><use href="#back"/></svg></button>
+        <select id="page-list" aria-label="Comic page"></select>
+        <button id="next" class="square" aria-label="Next page"><svg><use href="#arrow"/></svg></button>
+      </div>
+      <div class="menu-wrap">
+        <button class="primary menu-button" id="download" aria-controls="export" aria-expanded="false"><svg><use href="#download"/></svg><span data-si="බාගන්න">Download</span><svg class="small"><use href="#down"/></svg></button>
+        <div id="export" class="menu" hidden>
+          <button data-format="pdf" data-si="සියලු පිටු (PDF)">All pages (PDF)</button>
+          <button data-format="png" data-si="මෙම පිටුව (PNG)">This page (PNG)</button>
+          <button data-format="jpg" data-si="මෙම පිටුව (JPG)">This page (JPG)</button>
+          <button data-format="txt" data-si="සියලු දෙබස් (TXT)">All dialogue (TXT)</button>
+        </div>
+      </div>
+    </div>
+    <div class="workspace">
+      <div class="page-column">
+        <div class="preview-bar">
+          <div class="tabs">
+            <button id="original" data-si="මුල් පිටුව">Original</button>
+            <button id="translated" data-si="සිංහල">Sinhala</button>
+          </div>
+          <div class="zoom">
+            <button id="smaller" class="plain" aria-label="Zoom out">−</button>
+            <button id="fit" class="plain" title="Fit page">100%</button>
+            <button id="larger" class="plain" aria-label="Zoom in">+</button>
+          </div>
+        </div>
+        <div class="preview"><div id="sheet"><canvas id="page"></canvas><div id="regions"></div></div></div>
+      </div>
+      <aside>
+        <div class="aside-top">
+          <h2 data-si="දෙබස්">Dialogue</h2>
+          <button class="outline" id="add"><svg><use href="#plus"/></svg><span data-si="බුබුළක් එක් කරන්න">Add bubble</span></button>
+        </div>
+        <p id="hint"></p>
+        <div id="cards"></div>
+      </aside>
+    </div>
+  </section>
+</main>
+<footer><svg><use href="#shield"/></svg><span data-si="ඔබේ ගොනු මෙම පරිගණකයේම පවතී.">Your files stay on this device</span></footer>
+<dialog id="guide">
+  <button class="square exit" aria-label="Close"><svg><use href="#close"/></svg></button>
+  <h2 data-si="භාවිත කරන ආකාරය">How it works</h2>
+  <ol>
+    <li><b data-si="ඉංග්‍රීසි කොමික් එකක් තෝරන්න">Choose an English comic</b>
+      <p data-si="JPG, PNG, PDF, WebP, AVIF, BMP, GIF හෝ CBZ ගොනු තෝරන්න. ගොනුවකට උපරිම 100 MB. එකවර පිටු 200 දක්වා.">Drop in images or a PDF. You can also open WebP, AVIF, BMP, GIF and CBZ files. Up to 100 MB per file and 200 pages per batch.</p></li>
+    <li><b data-si="සිංහල පරිවර්තනය බලන්න">Review the Sinhala translation</b>
+      <p data-si="කතා බුබුළු ස්වයංක්‍රීයව පරිවර්තනය වේ. වැරදි වචන නිවැරදි කර නැවත පරිවර්තනය කරන්න. මඟ හැරුණු බුබුළු එක් කරන්න.">Katha reads and translates the dialogue automatically on your computer. Check tricky lettering, correct the English and translate it again, or edit the Sinhala directly. Draw a box to add any missed dialogue.</p></li>
+    <li><b data-si="ඔබේ කොමික් එක සුරකින්න">Save your comic</b>
+      <p data-si="තනි පිටුවක් රූපයක් ලෙස, සියලු පිටු PDF ලෙස හෝ දෙබස් පෙළ ගොනුවක් ලෙස බාගන්න. පිටුව වසා දැමීමට පෙර ගොනු සුරකින්න.">Download a page as an image, the whole comic as a PDF, or both languages as text. Save before closing the tab. Your original files stay unchanged.</p></li>
+  </ol>
+  <p class="credit" data-si="පෞද්ගලික, වාණිජ නොවන භාවිතයට පමණි. NLLB-200 • CC BY-NC 4.0">For personal, noncommercial use. NLLB-200 by Meta • CC BY-NC 4.0</p>
+</dialog>
+<dialog id="busy">
+  <div class="spinner"></div>
+  <h2 id="stage"></h2>
+  <p id="detail"></p>
+  <progress id="progress" max="1"></progress>
+  <button class="outline" id="cancel" data-si="අවලංගු කරන්න">Cancel</button>
+</dialog>
+<dialog id="message">
+  <h2 id="message-title"></h2>
+  <p id="message-text"></p>
+  <div class="row"><button class="outline exit" data-si="ආපසු">Go back</button><button class="primary" id="confirm" data-si="නැවත අරඹන්න">Start over</button></div>
+</dialog>
+<template id="card-template">
+  <article>
+    <div class="row">
+      <b class="number"></b>
+      <span class="warning" data-si="පෙළ පරීක්ෂා කරන්න">Check lettering</span>
+      <button class="plain remove" aria-label="Remove bubble"><svg><use href="#bin"/></svg></button>
+    </div>
+    <label><span data-si="ඉංග්‍රීසි">English</span><textarea class="source" lang="en" rows="2" maxlength="5000"></textarea></label>
+    <div class="row">
+      <label class="target-label" data-si="සිංහල">Sinhala</label>
+      <button class="plain retranslate"><svg><use href="#again"/></svg><span data-si="පරිවර්තනය කරන්න">Translate</span></button>
+    </div>
+    <textarea class="target" lang="si" rows="2" maxlength="5000"></textarea>
+    <details class="readings" hidden>
+      <summary data-si="වෙනත් පරිවර්තන">More translations</summary>
+      <div lang="si"></div>
+    </details>
+  </article>
+</template>
+<dialog id="model-choice" aria-labelledby="model-title">
+  <form method="dialog">
+    <h2 id="model-title" data-si="සම්පූර්ණ පරිවර්තකය බාගන්නද?">Download the full translator?</h2>
+    <p data-si="මෙම පිටුවේ දෙබස් කිහිපයක් සඳහා අමතර පරිවර්තකය අවශ්‍යයි. Hugging Face වෙතින් 920 MB පමණ බාගත වේ. Wi-Fi සහ පරිගණකයක් භාවිතය වඩාත් සුදුසුයි.">Some dialogue needs the full Sinhala model. The first download from Hugging Face is about 920 MB. A computer and Wi-Fi are recommended.</p>
+    <p data-si="ඔබේ පිටු සහ දෙබස් මෙම උපාංගයේම පවතී. දැන් මඟ හැරියොත් සුපුරුදු දෙබස් පරිවර්තනය වේ. ඉතිරි කොටස් අතින් පුරවන්න හෝ පසුව පරිවර්තනය කරන්න.">Your pages and text stay on this device. If you skip, common phrases still translate. Fill blank lines yourself or press Translate later.</p>
+    <div class="model-actions">
+      <button class="outline" value="skip" data-si="දැනට මඟ හරින්න">Skip for now</button>
+      <button class="primary" value="download" data-si="බාගන්න">Download &amp; translate</button>
+    </div>
+  </form>
+</dialog>
+
+</body>
+</html>

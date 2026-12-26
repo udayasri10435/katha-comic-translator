@@ -1,0 +1,56 @@
+// Prepare the lettering on a copy, so the editor keeps the exact OCR text.
+export function passages(text, {phrases, contractions, acronyms, rules}) {
+  const clean = text.normalize('NFKC').trim().replace(/\s+/g,' ')
+    .replace(/[’‘´ʼ]/g,"'").replace(/ *' *(?=(?:ll|re|ve|m|d|s|t)\b)/gi,"'")
+    .replace(/\b[1l]'(?=m\b|ve\b|ll\b|d\b)/gi,"I'")
+    .replace(/\b(I|YOU|THEY|WE) (M|RE|VE|LL)\b/g,"$1'$2")
+    .replace(/\b(HE|SHE|IT|WHAT|WHO|HOW|WHERE|THAT|THERE|LET) S\b/g,"$1'S")
+    .replace(/\bD0N/gi,'DON').replace(/\b(CAN|DON|DIDN|DOESN|WON|COULDN|WOULDN|ISN) T\b/g,"$1'T")
+    .replace(/ +([,?!.])/g,'$1').replace(/([!?,])(?=[a-z])/gi,'$1 ')
+    .replace(/\b[a-z]+\b/gi,(word, offset, value)=>{
+      const key = word.toLowerCase();
+      if (key === 'lets' && /[a-z] $/i.test(value.slice(0,offset))) return word;
+      if (key === 'cant' && /\b(the|a) $/i.test(value.slice(0,offset))) return word;
+      return Object.hasOwn(contractions,key) ? contractions[key] : word;
+    });
+  const parts = [];
+  let from = 0;
+  for (const m of clean.matchAll(/([.?!]+)(["'”)]*)(?:\s+|$)/g)) {
+    const end = m.index + m[0].length;
+    if (m[1] === '.' && end < clean.length &&
+      /\b(dr|mr|mrs|ms|prof|capt|sgt|gen|lt|col|rev|st|vs|e\.g|i\.e|[a-z])$/i.test(clean.slice(from,m.index))) continue;
+    parts.push(clean.slice(from,end).trim());
+    from = end;
+  }
+  if (from < clean.length) parts.push(clean.slice(from));
+  return parts.flatMap(part => part.split(/(?<=^(?:hey|oh no|look out|watch out|hurry up|phew|yeah|oops),) /i))
+    .map(part => {
+      const [,prefix,body,ending,suffix] = part.match(/^(["“'(]*)(.*?)([.!?,]*)(["”')]*)$/);
+      const key = body.toLowerCase().replace(/^(no|yes|help|wow|hey|ouch)(.)\2+$/, (s,stem,c)=>stem.endsWith(c) ? stem : s);
+      const letter = value => prefix + (ending ? value.replace(/[ .!?,…]+$/,'') : value) + ending + suffix;
+      if (!/[a-z]/i.test(body)) return {options:[part]};
+      if (Object.hasOwn(phrases,key)) return {options:phrases[key].map(letter)};
+      let source = body.replace(/\b[A-Z]{2,}\b/g, word=>acronyms.includes(word) ? word : word.toLowerCase());
+      for (const [rule,replacement] of rules) {
+        source = source.replace(new RegExp('(?<!\\w)' + rule + '\\b','gi'), replacement);
+      }
+      source = source[0].toUpperCase() + source.slice(1);
+      return {source:source+(ending.includes('?') ? '?' : ending.slice(0,1)),letter};
+    });
+}
+
+export function combine(parts, translations) {
+  const choices = parts.map(p=>p.options || (translations.get(p.source) || []).map(p.letter));
+  if (!choices.length || choices.some(c=>!c[0])) return [];
+  const best = choices.map(c=>c[0]);
+  const results = new Set([best.join(' ')]);
+  for (const [index,options] of choices.entries()) {
+    for (const alternative of options.slice(1)) {
+      const copy = best.slice();
+      copy[index] = alternative;
+      results.add(copy.join(' '));
+      if (results.size === 3) return [...results];
+    }
+  }
+  return [...results];
+}
