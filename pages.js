@@ -32,8 +32,8 @@ function checkCount(count, remaining) {
 }
 
 async function* pdfPages(file, remaining, signal) {
-  const pdf = await import('./pdf.mjs');
-  pdf.GlobalWorkerOptions.workerSrc = new URL('./pdf.worker.mjs', import.meta.url).href;
+  const pdf = await import('./pdf.js');
+  pdf.GlobalWorkerOptions.workerSrc = new URL('./pdf.worker.js', import.meta.url).href;
   const task = pdf.getDocument({
     data: new Uint8Array(await file.arrayBuffer()), isEvalSupported: false,
     useSystemFonts: true, wasmUrl: new URL('./', import.meta.url).href,

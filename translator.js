@@ -2,7 +2,10 @@ import { env, pipeline } from './transformers.min.js';
 
 env.allowLocalModels = false;
 env.backends.onnx.wasm.numThreads = 1;
-env.backends.onnx.wasm.wasmPaths = new URL('./', import.meta.url).href;
+env.backends.onnx.wasm.wasmPaths = {
+  mjs:new URL('./ort-wasm-simd-threaded.jsep.js',import.meta.url).href,
+  wasm:new URL('./ort-wasm-simd-threaded.jsep.wasm',import.meta.url).href
+};
 let translator;
 
 async function load({model,revision}) {

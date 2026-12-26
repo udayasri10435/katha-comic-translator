@@ -1,9 +1,12 @@
-import * as ort from './ort.min.mjs';
+import * as ort from './ort.min.js';
 import { boxes, decode, groupLines } from './regions.js';
 import { alphabet } from './alphabet.js';
 
 ort.env.wasm.numThreads = 1;
-ort.env.wasm.wasmPaths = new URL('./', import.meta.url).href;
+ort.env.wasm.wasmPaths = {
+  mjs:new URL('./ort-wasm-simd-threaded.jsep.js',import.meta.url).href,
+  wasm:new URL('./ort-wasm-simd-threaded.jsep.wasm',import.meta.url).href
+};
 const options = {executionProviders:['wasm']};
 let detector, reader;
 
