@@ -1,3 +1,12 @@
+// The web model can omit a trailing time constraint. Only move it when
+// it applies to a single action, never across a second clause or a quote.
+function clarifyTime(source) {
+  const match = source.match(/^(I|we|you|they|he|she|it) ((?:must|should|will|can|need to|have to|has to) [a-z0-9' -]+) ((?:before|after) (?:dawn|sunrise|noon|sunset|dusk|midnight))$/i);
+  if (!match || /\b(and|or|but|that|who|if|when|while|because|until|before|after|unless)\b/i.test(match[2])) return source;
+  const [,subject,action,time] = match;
+  return time.toLowerCase() + ', ' + (subject.toLowerCase() === 'i' ? 'I' : subject.toLowerCase()) + ' ' + action;
+}
+
 // Prepare the lettering on a copy, so the editor keeps the exact OCR text.
 export function passages(text, {phrases, contractions, acronyms, rules}) {
   const clean = text.normalize('NFKC').trim().replace(/\s+/g,' ')
@@ -34,6 +43,7 @@ export function passages(text, {phrases, contractions, acronyms, rules}) {
       for (const [rule,replacement] of rules) {
         source = source.replace(new RegExp('(?<!\\w)' + rule + '\\b','gi'), replacement);
       }
+      if (!ending.includes('?')) source = clarifyTime(source);
       source = source[0].toUpperCase() + source.slice(1);
       return {source:source+(ending.includes('?') ? '?' : ending.slice(0,1)),letter};
     });
@@ -43,7 +53,8 @@ export function passages(text, {phrases, contractions, acronyms, rules}) {
 // train. Keep unambiguous location phrases separate from references to a train.
 function cleanSinhala(source, output) {
   let text = output.normalize('NFC').trim().replace(/\s+([.,!?])/g,'$1')
-    .replaceAll('පුලුවන්','පුළුවන්').replaceAll('හොද','හොඳ');
+    .replaceAll('පුලුවන්','පුළුවන්').replaceAll('හොද','හොඳ')
+    .replaceAll('බැසයන්න','බැස යන්න');
   if (/\bat (?:the |a )?(?:train|railway) station\b/i.test(source) &&
       source.match(/\b(?:train|railway)\b/gi)?.length === 1 &&
       !/(?:ස්ථාන|නැවතු|ස්ටේෂ|පොළ|පොල)/.test(text)) {
