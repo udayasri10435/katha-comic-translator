@@ -31,8 +31,26 @@ function checkCount(count, remaining) {
   if (count > remaining) throw new Error('Choose up to 200 pages in total.');
 }
 
+let pdfLibrary;
+async function loadPDF(signal) {
+  if (pdfLibrary) return pdfLibrary;
+  try {
+    pdfLibrary = await import('./pdf.js');
+  } catch {
+    // Browsers can remember failed imports for the lifetime of the tab.
+    signal.throwIfAborted();
+    try {
+      pdfLibrary = await import('./pdf.js?retry='+Date.now());
+    } catch {
+      throw new Error('The PDF reader could not download. Check your connection and open the file again.');
+    }
+  }
+  return pdfLibrary;
+}
+
 async function* pdfPages(file, remaining, signal) {
-  const pdf = await import('./pdf.js');
+  const pdf = await loadPDF(signal);
+  signal.throwIfAborted();
   pdf.GlobalWorkerOptions.workerSrc = new URL('./pdf.worker.js', import.meta.url).href;
   const task = pdf.getDocument({
     data: new Uint8Array(await file.arrayBuffer()), isEvalSupported: false,

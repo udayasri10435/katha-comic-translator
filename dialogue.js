@@ -39,8 +39,22 @@ export function passages(text, {phrases, contractions, acronyms, rules}) {
     });
 }
 
+// The model sometimes drops "station" and locates the speaker on or beside a
+// train. Keep unambiguous location phrases separate from references to a train.
+function cleanSinhala(source, output) {
+  let text = output.normalize('NFC').trim().replace(/\s+([.,!?])/g,'$1')
+    .replaceAll('පුලුවන්','පුළුවන්').replaceAll('හොද','හොඳ');
+  if (/\bat (?:the |a )?(?:train|railway) station\b/i.test(source) &&
+      source.match(/\b(?:train|railway)\b/gi)?.length === 1 &&
+      !/(?:ස්ථාන|නැවතු|ස්ටේෂ|පොළ|පොල)/.test(text)) {
+    text = text.replace(/(^|\s)(?:කෝච්චිය|දුම්රිය)(?: ළඟ|ේ)(?=\s|[.,!?]|$)/,'$1දුම්රිය ස්ථානයේ');
+  }
+  return text;
+}
+
 export function combine(parts, translations) {
-  const choices = parts.map(p=>p.options || (translations.get(p.source) || []).map(p.letter));
+  const choices = parts.map(p=>p.options ||
+    (translations.get(p.source) || []).map(value=>p.letter(cleanSinhala(p.source,value))));
   if (!choices.length || choices.some(c=>!c[0])) return [];
   const best = choices.map(c=>c[0]);
   const results = new Set([best.join(' ')]);

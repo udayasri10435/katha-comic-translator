@@ -147,7 +147,7 @@ dialog .square{position:absolute;top:18px;right:18px}
 #links label{font-weight:750;cursor:pointer}
 .link-field{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
 #link-address{flex:1 1 215px;min-width:0;padding:11px;border:var(--line);border-radius:9px;color:var(--ink);font:inherit}
-#find-images{flex:auto;background:var(--yellow)}
+#find-images{background:var(--yellow)}
 #find-images:enabled:hover{background:#ffe463}
 #links p{font-size:15px}
 #example-link{font-size:15px;margin-top:10px;text-decoration:underline;text-underline-offset:3px}
@@ -250,6 +250,7 @@ progress::-moz-progress-bar{background:var(--yellow)}
   #browse,#from-link{font-size:15px;padding:12px;min-width:0;gap:6px}
   .import-actions{gap:10px}
   #links{padding:20px}
+  #find-images{flex:auto}
   #link-previews{grid-template-columns:repeat(2,minmax(0,1fr))}
   .upload-art{height:52px}
   .sinhala-title{font-size:8.7vw}

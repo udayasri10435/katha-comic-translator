@@ -88,9 +88,11 @@ export function paint(canvas, image, blocks) {
   for (const b of active) {
     ctx.fillStyle = `rgb(${b.color.join(',')})`;
     const pad = b.masks ? Math.ceil(b.lineHeight * .065) : 0;
+    // Top bars and serifs can project beyond the detector's horizontal edges.
+    const side = b.masks ? Math.ceil(b.lineHeight * .125) : 0;
     const masks = b.masks ?? [[b.x, b.y, b.w, b.h]];
     for (const [x,y,w,h] of masks) {
-      ctx.fillRect(x-pad, y-pad, w+2*pad, h+2*pad);
+      ctx.fillRect(x-side, y-pad, w+2*side, h+2*pad);
     }
   }
   for (const b of active) lettering(ctx, b);

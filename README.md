@@ -4,7 +4,7 @@ Choose an English comic or try the sample. Review the English and Sinhala side b
 
 ## Import from a website
 
-Choose **From link**, paste a public HTTPS page, image or PDF link and select **Find images**. Review the thumbnails, uncheck unrelated images and press **Translate selected**. Try **Try an example link** to import [The last train](./train.html), a two-image example that uses the AI translator.
+Choose **From link**, paste a public HTTPS page, image or PDF link and select **Find images**. Review the thumbnails, uncheck unrelated images and press **Translate selected**. Select **Try an example link** to import [The last train](./train.html), a two-image example that uses the AI translator. You can also import the [PDF edition](./train.pdf).
 
 Your browser requests the page and images directly without cookies. Both the page and its images must allow cross-origin reading (CORS). The importer reads image tags in the page HTML, including common lazy-loading attributes. It does not run the site's scripts or sign in. For blocked or missing images, paste a copied image into Katha, or save the pages as images or a PDF and use **Choose files**.
 

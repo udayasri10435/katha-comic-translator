@@ -186,7 +186,14 @@ export function setupLinks({t,openBook}) {
     $('example-link').hidden = $('find-images').disabled = true;
     status.textContent = t('Opening link…','සබැඳිය විවෘත කරමින්…');
     try {
-      const result = await download(url,signal,budget);
+      let result;
+      try {
+        result = await download(url,signal,budget);
+      } catch (error) {
+        if (signal.aborted || error.name !== 'TimeoutError' || budget.remaining !== 100*MB) throw error;
+        status.textContent = t('The site is slow to respond. Trying again…','වෙබ් අඩවිය ප්‍රමාදයි. නැවත උත්සාහ කරමින්…');
+        result = await download(url,signal,budget);
+      }
       signal.throwIfAborted();
       let found, skipped = 0, truncated = false;
       if (result.file) {
@@ -214,7 +221,9 @@ export function setupLinks({t,openBook}) {
       show(found);
     } catch (error) {
       if (signal.aborted) return;
-      status.textContent = error.message === 'limit' ?
+      status.textContent = error.name === 'TimeoutError' ?
+        t('The site took too long to respond. Try again or use a saved copy.', 'වෙබ් අඩවිය ප්‍රතිචාර නොදක්වයි. නැවත උත්සාහ කරන්න හෝ සුරැකි ගොනුවක් තෝරන්න.') :
+        error.message === 'limit' ?
         t('This link exceeds the size limit (3 MB for a web page, 100 MB for a file).','වෙබ් පිටුව 3 MB හෝ ගොනුව 100 MB සීමාව ඉක්මවයි.') :
         error.message === 'no-images' ?
         t('No readable images found. Try a direct image link.', 'කියවිය හැකි රූප හමු නොවීය. රූපයක සබැඳියක් උත්සාහ කරන්න.') :
