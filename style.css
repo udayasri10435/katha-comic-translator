@@ -75,7 +75,9 @@ html[lang=si] .english-title{display:none}
 .shine2{width:6%;height:6%;top:4%;right:-15%;transform:rotate(-6deg)}
 .shine3{width:11%;height:12%;bottom:4%;left:-15%;transform:rotate(-12deg)}
 .curl{width:21%;height:33%;top:33%;left:96%;transform:rotate(3deg);filter:drop-shadow(2px 1px 0 white)}
-footer{flex:none;padding:13px 0 23px;display:flex;justify-content:center;align-items:center;gap:7px;font-size:14px;color:var(--muted);font-weight:600}
+footer{flex:none;padding:13px 12px 23px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 18px;font-size:14px;color:var(--muted);font-weight:600;text-align:center}
+.privacy-note{display:inline-flex;align-items:center;gap:7px}
+.credit strong{color:var(--ink);font-weight:850;letter-spacing:.04em;white-space:nowrap}
 footer svg{width:17px;height:17px}
 
 /* Reader */
@@ -238,7 +240,10 @@ progress::-moz-progress-bar{background:var(--yellow)}
   .zoom{gap:0}
   .preview{padding:12px}
   nav{padding:0 4%}
-  footer{font-size:13px}
+  footer{font-size:13px;flex-direction:column}
+}
+@media(min-width:761px){
+  .credit{padding-left:18px;border-left:1px solid #c8c2b5}
 }
 @media(max-width:530px){
   #help span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
