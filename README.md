@@ -1,4 +1,4 @@
-# Katha! · English comics in Sinhala
+# ASHEMU KATHA · English comics in Sinhala
 
 Choose an English comic or try the sample. Review the English and Sinhala side by side, adjust the speech bubbles, then download the result as a PDF, PNG, JPG or bilingual text.
 
@@ -6,13 +6,13 @@ Choose an English comic or try the sample. Review the English and Sinhala side b
 
 Choose **From link**, paste a public HTTPS page, image or PDF link and select **Find images**. Review the thumbnails, uncheck unrelated images and press **Translate selected**. Select **Try an example link** to import [The last train](./train.html), a two-image example that uses the AI translator. You can also import the [PDF edition](./train.pdf).
 
-Your browser requests the page and images directly without cookies. Both the page and its images must allow cross-origin reading (CORS). The importer reads image tags in the page HTML, including common lazy-loading attributes. It does not run the site's scripts or sign in. For blocked or missing images, paste a copied image into Katha, or save the pages as images or a PDF and use **Choose files**.
+Your browser requests the page and images directly without cookies. Both the page and its images must allow cross-origin reading (CORS). The importer reads image tags in the page HTML, including common lazy-loading attributes. It does not run the site's scripts or sign in. For blocked or missing images, paste a copied image into ASHEMU KATHA, or save the pages as images or a PDF and use **Choose files**.
 
-Katha checks up to 50 distinct images per page. The limits are 3 MB for the page HTML, 20 MB per embedded image and 100 MB for the whole import or a direct file.
+ASHEMU KATHA checks up to 50 distinct images per page. The limits are 3 MB for the page HTML, 20 MB per embedded image and 100 MB for the whole import or a direct file.
 
 ## Translation and downloads
 
-Katha runs in a modern desktop browser. Pages, extracted text and edits stay on the device. The reader supports JPG, PNG, PDF, WebP, CBZ/ZIP, BMP, GIF (first frame) and AVIF where available. Save your work before closing the tab.
+ASHEMU KATHA runs in a modern desktop browser. Pages, extracted text and edits stay on the device. The reader supports JPG, PNG, PDF, WebP, CBZ/ZIP, BMP, GIF (first frame) and AVIF where available. Save your work before closing the tab.
 
 Common phrases translate with the included Sinhala phrasebook. Other sentences use the optional [NLLB-200 distilled 600M model](https://huggingface.co/Xenova/nllb-200-distilled-600M) by Meta, converted to ONNX by Xenova, under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). For personal, noncommercial use. The model downloads from Hugging Face when approved (about 920 MB). The browser can cache it if storage permits. If you skip the download, you can still edit each line manually. Check stylized lettering and machine translations before saving.
 

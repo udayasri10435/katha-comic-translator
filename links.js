@@ -199,7 +199,7 @@ export function setupLinks({t,openBook}) {
       if (result.file) {
         found = [await preview(result.file)];
       } else {
-        // Template contents stay inert. Never attach remote nodes, scripts or styles to Katha.
+        // Template contents stay inert. Never attach remote nodes, scripts or styles to ASHEMU KATHA.
         const template = document.createElement('template');
         template.innerHTML = result.html;
         const urls = imageLinks(template.content,result.url);

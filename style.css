@@ -23,7 +23,7 @@ button svg.small{width:16px;height:16px;stroke-width:2.5}
 .plain:enabled:hover{color:#625300}
 header{height:84px;flex:none;border-bottom:2px solid var(--ink);position:relative;z-index:5}
 nav{max-width:1300px;padding:0 5%;height:100%;margin:auto;display:flex;align-items:center;justify-content:space-between}
-.brand{display:flex;align-items:center;font:400 43px/.98 Bangers,Impact,sans-serif;letter-spacing:1.1px;gap:10px;text-decoration:none;color:var(--ink);transform:rotate(-2deg)}
+.brand{display:flex;align-items:center;font:400 43px/.98 Bangers,Impact,sans-serif;white-space:nowrap;letter-spacing:1.1px;gap:10px;text-decoration:none;color:var(--ink);transform:rotate(-2deg)}
 .brand img{width:47px;height:45px}
 .nav-actions,.row,.toolbar,.pager,.aside-top,.preview-bar,.zoom,.tabs{display:flex;align-items:center;gap:12px}
 .nav-actions{gap:34px;font-size:15px}
@@ -245,9 +245,13 @@ progress::-moz-progress-bar{background:var(--yellow)}
 @media(min-width:761px){
   .credit{padding-left:18px;border-left:1px solid #c8c2b5}
 }
-@media(max-width:530px){
+@media(max-width:630px){
   #help span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   #help{padding:6px}
+}
+@media(max-width:530px){
+  .brand{font-size:clamp(20px,6.4vw,32px);letter-spacing:.6px}
+  .brand img{width:clamp(26px,7.8vw,36px);height:auto}
   .nav-actions{gap:10px}
   #language{font-size:13px}
   .subtitle{font-size:16px}
@@ -261,6 +265,10 @@ progress::-moz-progress-bar{background:var(--yellow)}
   .sinhala-title{font-size:8.7vw}
   dialog{padding:25px}
   dialog h2{font-size:22px}
+}
+@media(max-width:380px){
+  #language svg:first-child{display:none}
+  .nav-actions{gap:4px}
 }
 
 .model-actions{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:12px;margin-top:23px}

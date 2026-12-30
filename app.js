@@ -125,7 +125,7 @@ async function openBook(files) {
     stopJob();
   }
   if (pages.length) {
-    book = {pages, name:files[0].name.replace(/\.[^.]+$/, '') || 'Katha'};
+    book = {pages, name:files[0].name.replace(/\.[^.]+$/, '') || 'ASHEMU KATHA'};
     $('home').hidden = true;
     $('work').hidden = false;
     window.scrollTo(0,0);
