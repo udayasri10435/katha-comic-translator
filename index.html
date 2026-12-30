@@ -9,6 +9,7 @@
   <link rel="preload" as="font" type="font/woff2" crossorigin href="./bangers.woff2">
   <link rel="stylesheet" href="./style.css">
   <script type="module" src="./app.js"></script>
+  <script type="module" src="./account.js"></script>
 </head>
 <body>
 <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -39,6 +40,32 @@
           <button data-lang="si" lang="si">සිංහල</button>
         </div>
       </div>
+      <button id="account" class="outline" hidden aria-haspopup="dialog" aria-controls="account-dialog" data-client-id="">
+  <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"/></svg>
+  <span id="account-label" data-si="පිවිසෙන්න">Sign in</span>
+  <bdi id="account-name" hidden></bdi>
+</button>
+<dialog id="account-dialog" aria-labelledby="account-title">
+  <button class="square exit" aria-label="Close"><svg><use href="#close"/></svg></button>
+  <h2 id="account-title">
+    <span id="signin-title" data-si="Google සමඟ පිවිසෙන්න">Sign in with Google</span>
+    <span id="profile-title" data-si="ඔබේ ගිණුම" hidden>Your account</span>
+  </h2>
+  <div id="signin-view">
+    <p data-si="ASHEMU KATHA ඔබේ නම සහ ඊමේල් ලිපිනය මෙම ටැබය තුළ පෙන්වයි. ඔබේ කොමික් ගොනු මෙම උපාංගයේම පවතී.">ASHEMU KATHA shows your name and email in this tab. Your comics stay on this device.</p>
+    <div id="google-button"></div>
+    <p id="signin-status" role="status"></p>
+    <button id="signin-retry" class="outline" hidden data-si="නැවත උත්සාහ කරන්න">Try again</button>
+    <button class="plain exit" id="guest" data-si="පිවිසීමකින් තොරව ඉදිරියට යන්න">Continue as guest</button>
+  </div>
+  <div id="profile-view" hidden>
+    <div class="identity"><bdi id="profile-name"></bdi><bdi id="profile-email"></bdi></div>
+    <p data-si="පිටුව නැවත පූරණය කළ විට හෝ ටැබය වැසූ විට ඔබ ඉවත් වේ. ඔබේ ගොනු ගිණුමට සුරැකෙන්නේ නැත.">Reloading or closing this tab signs you out. Comics aren’t saved to your account.</p>
+    <button id="signout" class="outline" data-si="ඉවත් වන්න">Sign out</button>
+  </div>
+  <a class="privacy-link" href="./privacy.html" target="_blank" rel="noopener" data-si="රහස්‍යතා ප්‍රතිපත්තිය">Privacy policy</a>
+</dialog>
+
     </div>
   </nav>
 </header>
@@ -129,6 +156,7 @@
 <footer>
   <span class="privacy-note"><svg aria-hidden="true"><use href="#shield"/></svg><span data-si="ඔබේ ගොනු මෙම පරිගණකයේම පවතී.">Your files stay on this device</span></span>
   <span class="credit" lang="en">Developed by <strong translate="no">ASHEMU STUDIO</strong></span>
+  <a class="privacy-link" href="./privacy.html" target="_blank" rel="noopener" data-si="රහස්‍යතා ප්‍රතිපත්තිය">Privacy policy</a>
 </footer>
 <dialog id="links" aria-labelledby="links-title">
   <button class="square exit" aria-label="Close"><svg><use href="#close"/></svg></button>

@@ -168,7 +168,7 @@ ol{padding-left:26px}
 li{padding-left:8px;margin:20px 0}
 li::marker{font-weight:900}
 li p{margin:4px 0;font-size:15px}
-.credit{border-top:1px solid #cfc8b7;padding-top:14px;font-size:13px}
+dialog .credit{border-top:1px solid #cfc8b7;padding-top:14px;font-size:13px}
 #busy{text-align:center;width:405px}
 #message .row{justify-content:flex-end;margin-top:24px}
 #message .primary{font-size:16px;padding:10px 16px}
@@ -243,7 +243,7 @@ progress::-moz-progress-bar{background:var(--yellow)}
   footer{font-size:13px;flex-direction:column}
 }
 @media(min-width:761px){
-  .credit{padding-left:18px;border-left:1px solid #c8c2b5}
+  footer .credit{padding-left:18px;border-left:1px solid #c8c2b5}
 }
 @media(max-width:630px){
   #help span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -269,6 +269,65 @@ progress::-moz-progress-bar{background:var(--yellow)}
 @media(max-width:380px){
   #language svg:first-child{display:none}
   .nav-actions{gap:4px}
+}
+
+/* Optional Google account on GitHub Pages */
+#account{border-radius:100px;padding:10px 16px;gap:7px;background:var(--yellow);white-space:nowrap}
+#account:hover{background:#ffe776}
+#account:has(#account-name:not([hidden])) svg{fill:white}
+#account-name{max-width:120px;overflow:hidden;text-overflow:ellipsis}
+#account-dialog{width:430px;font-size:16px;text-align:center}
+#account-title{padding:0 24px;line-height:1.25}
+#account-dialog p{font-size:15px;line-height:1.55;margin-top:14px}
+#account-dialog .outline{margin-top:18px}
+#google-button{display:flex;justify-content:center;margin-top:24px}
+#google-button:empty{margin-top:0}
+#signin-status:empty{display:none}
+#account-dialog #signin-status{color:var(--ink);font-weight:700}
+#guest{display:block;margin:22px auto 0;font-size:14px;text-decoration:underline;text-underline-offset:4px}
+.identity{background:white;border:var(--line);border-radius:12px;margin-top:22px;padding:14px;overflow-wrap:anywhere}
+.identity bdi{display:block}
+#profile-name{font-weight:800;font-size:18px}
+#profile-email{font-size:14px;color:var(--muted)}
+.privacy-link,.privacy-page a:not(.brand){color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
+#account-dialog .privacy-link{display:inline-block;color:var(--muted);font-size:14px;margin-top:16px}
+.privacy-page nav{max-width:1040px}
+.privacy-page main{display:block;width:min(90%,720px);margin:44px auto}
+.privacy-page h1{font:400 clamp(44px,8vw,68px)/1 Bangers,Impact,sans-serif;letter-spacing:1px}
+.privacy-page h2{font-size:26px}
+.privacy-page h3{margin:24px 0 6px;font-size:20px}
+.privacy-page p{line-height:1.7;margin-top:12px;color:#38352f}
+.privacy-page section{border-top:var(--line);margin-top:36px;padding-top:32px}
+.privacy-page strong{background:#ffe78c;padding:0 .2em}
+.privacy-page a:hover,.privacy-link:hover{color:#735600}
+@media(min-width:761px){
+  footer .privacy-link{padding-left:18px;border-left:1px solid #c8c2b5}
+}
+@media(max-width:1000px){
+  .nav-actions:has(#account:not([hidden])){gap:14px}
+  #account-name{max-width:82px}
+}
+@media(max-width:880px){
+  .nav-actions:has(#account:not([hidden])) #help span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .nav-actions:has(#account:not([hidden])) #help{padding:6px}
+}
+@media(max-width:640px){
+  .nav-actions:has(#account:not([hidden])){gap:8px}
+  #account{width:40px;height:40px;padding:0}
+  #account-label,#account-name{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .nav-actions:has(#account:not([hidden])) #language svg:first-child{display:none}
+}
+@media(max-width:460px){
+  .nav-actions:has(#account:not([hidden])){gap:4px}
+  .nav-actions:has(#account:not([hidden])) #language{padding:8px;gap:3px}
+  nav:has(#account:not([hidden])) .brand{font-size:6vw;gap:4px;letter-spacing:.35px}
+  #account-dialog{padding:24px 16px}
+  #account-title{font-size:20px;padding:0 38px}
+}
+@media(max-width:365px){
+  .nav-actions:has(#account:not([hidden])) #language span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .nav-actions:has(#account:not([hidden])) #language svg:first-child{display:block}
+  .nav-actions:has(#account:not([hidden])) #language svg.small{display:none}
 }
 
 .model-actions{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:12px;margin-top:23px}
