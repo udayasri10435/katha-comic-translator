@@ -87,8 +87,8 @@ export function createBackend(t, progress) {
           } catch (error) {
             loaded = false;
             if (error.name === 'AbortError') throw error;
-            const reason = t('The full translator could not load. Check your connection and available memory. You can edit blank lines or press Translate to retry.',
-              'පරිවර්තකය පූරණය කළ නොහැක. සම්බන්ධතාව සහ මතකය පරීක්ෂා කර නැවත උත්සාහ කරන්න. හිස් පේළි අතින් පුරවන්න.');
+            const reason = t('The full translator could not load. Check your connection and available memory. Use “Translate all blank lines” to retry across all pages, or edit a line yourself.',
+              'පරිවර්තකය පූරණය කළ නොහැක. සම්බන්ධතාව සහ මතකය පරීක්ෂා කරන්න. සියලු පිටු සඳහා “සියලු හිස් පේළි පරිවර්තනය කරන්න” තෝරන්න හෝ පේළි අතින් පුරවන්න.');
             if (!batch) throw new Error(reason);
             service.warning = reason;
             skipped = true;

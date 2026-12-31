@@ -174,6 +174,26 @@ async function retranslate(texts) {
 }
 
 editor = new Editor({t, localize, translate: retranslate, report});
+async function translateBlanks() {
+  if (!book || job) return;
+  const title = t('Translating to Sinhala', 'සිංහලට පරිවර්තනය කරමින්');
+  const signal = startJob(title, book.name);
+  let remaining;
+  try {
+    remaining = await editor.fillBlanks(async (texts, offset, total) => {
+      progress(title, `${offset + 1}–${offset + texts.length} / ${total}`, offset / total);
+      const results = await translate(texts, signal);
+      signal.throwIfAborted();
+      return results;
+    });
+  } finally {
+    stopJob();
+  }
+  if (remaining) message(t('Review the dialogue', 'දෙබස් පරීක්ෂා කරන්න'),
+    t('Some lines are still blank. Check the English or enter the Sinhala text yourself.',
+      'සමහර පේළි තවමත් හිස්. ඉංග්‍රීසි දෙබස් පරීක්ෂා කරන්න හෝ සිංහල දෙබස් ඇතුළත් කරන්න.'));
+}
+$('fill-blanks').onclick = () => translateBlanks().catch(report);
 $('restart').onclick = () => message(t('Start a new comic?', 'නව කොමික් එකක් අරඹන්නද?'),
   t('Download your work first. Starting over will clear these pages and edits.', 'වත්මන් කාර්යය බාගන්න. නැවත ආරම්භ කිරීමෙන් මෙම පිටු සහ සංස්කරණ ඉවත් වේ.'), true);
 document.querySelector('.brand').onclick = e => {

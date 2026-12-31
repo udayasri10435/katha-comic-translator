@@ -185,6 +185,13 @@ export function setupLinks({t,openBook}) {
     const budget = {remaining:100*MB};
     $('example-link').hidden = $('find-images').disabled = true;
     status.textContent = t('Opening link…','සබැඳිය විවෘත කරමින්…');
+    // Offer a local copy while the request continues, even on a slow connection.
+    const slow = setTimeout(() => {
+      if (signal.aborted) return;
+      status.textContent = t('Still waiting for the site. You can choose a saved copy now.',
+        'තවමත් වෙබ් අඩවියෙන් ප්‍රතිචාරයක් ලැබී නැහැ. සුරැකි ගොනුවක් දැන් තෝරාගත හැකියි.');
+      $('link-fallback').hidden = false;
+    }, 8000);
     try {
       let result;
       try {
@@ -195,6 +202,8 @@ export function setupLinks({t,openBook}) {
         result = await download(url,signal,budget);
       }
       signal.throwIfAborted();
+      clearTimeout(slow);
+      $('link-fallback').hidden = true;
       let found, skipped = 0, truncated = false;
       if (result.file) {
         found = [await preview(result.file)];
@@ -231,6 +240,7 @@ export function setupLinks({t,openBook}) {
       $('link-fallback').hidden = false;
       $('example-link').hidden = false;
     } finally {
+      clearTimeout(slow);
       if (!signal.aborted) {
         $('find-images').disabled = false;
         pending = null;

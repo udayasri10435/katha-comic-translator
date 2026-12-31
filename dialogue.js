@@ -16,6 +16,9 @@ export function passages(text, {phrases, contractions, acronyms, rules}) {
     .replace(/\b(HE|SHE|IT|WHAT|WHO|HOW|WHERE|THAT|THERE|LET) S\b/g,"$1'S")
     .replace(/\bD0N/gi,'DON').replace(/\b(CAN|DON|DIDN|DOESN|WON|COULDN|WOULDN|ISN) T\b/g,"$1'T")
     .replace(/ +([,?!.])/g,'$1').replace(/([!?,])(?=[a-z])/gi,'$1 ')
+    // OCR often joins two sentences. Limit repairs to common dialogue
+    // openings so decimals, initials and file extensions stay intact.
+    .replace(/([a-z]{2}\.|\.\.\.)(?=(?:I|we|you|they|he|she|it|let|don|what|why|how|where|wait|stop|help|no|yes)\b)/gi,'$1 ')
     .replace(/\b[a-z]+\b/gi,(word, offset, value)=>{
       const key = word.toLowerCase();
       if (key === 'lets' && /[a-z] $/i.test(value.slice(0,offset))) return word;

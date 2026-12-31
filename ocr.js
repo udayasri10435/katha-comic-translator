@@ -1,5 +1,5 @@
 import * as ort from './ort.min.js';
-import { boxes, decode, groupLines } from './regions.js';
+import { boxes, decode, groupLines, joinLines } from './regions.js';
 import { alphabet } from './alphabet.js';
 
 ort.env.wasm.numThreads = 1;
@@ -46,7 +46,7 @@ function makeBlock(lines, ctx) {
     }
   }
   const color = mode[0] < .18*total ? [255,255,255] : mode.slice(1).map(v=>Math.round(v/mode[0]));
-  const english = lines.map(l=>l.text).join(' ').replace(/([a-z]{2})- (?=[a-z])/gi,'$1');
+  const english = joinLines(lines);
   return {x,y,w,h,lineHeight,masks,color,english,score:Math.min(...lines.map(l=>l.score))};
 }
 

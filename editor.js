@@ -1,6 +1,7 @@
 import { clamp, paint } from './render.js';
 
 const $ = key => document.getElementById(key);
+const needsTranslation = block => block.english.trim() && !block.sinhala.trim();
 
 export class Editor {
   constructor(options) {
@@ -91,6 +92,45 @@ export class Editor {
     if (this.image) paint($('page'), this.image, this.translated ? this.blocks : []);
   }
 
+  refreshBlanks() {
+    let count = 0;
+    for (const {blocks} of this.pages) {
+      for (const block of blocks) if (needsTranslation(block)) count++;
+    }
+    $('fill-blanks').hidden = count === 0;
+    $('blank-count').textContent = '(' + count + ')';
+    return count;
+  }
+
+  async fillBlanks(translate) {
+    const missing = this.pages.flatMap(page => page.blocks.filter(needsTranslation));
+    let filled = 0;
+    try {
+      // Keep completed groups on cancellation. Eight 5,000-character fields
+      // also fit within the desktop translator's 40,000-character limit.
+      for (let i = 0; i < missing.length; i += 8) {
+        const group = missing.slice(i, i + 8);
+        const texts = group.map(block => block.english);
+        const results = await translate(texts, i, missing.length);
+        group.forEach((block, j) => {
+          const choices = results[j];
+          if (!choices?.[0]?.trim() || block.english !== texts[j] || !needsTranslation(block)) return;
+          block.readings = choices;
+          block.sinhala = choices[0];
+          block.lastEnglish = texts[j];
+          filled++;
+        });
+      }
+    } finally {
+      if (filled) {
+        this.dirty = true;
+        this.build();
+        this.view(true);
+      }
+    }
+    return this.refreshBlanks();
+  }
+
   zoom(factor) {
     if (!this.image) return;
     this.factor = clamp(factor, .5, 5);
@@ -168,6 +208,7 @@ export class Editor {
       };
       const setTranslation = text => {
         block.sinhala = text;
+        this.refreshBlanks();
         if (target.value !== text) target.value = text;
         for (const choice of choices.querySelectorAll('button')) {
           choice.setAttribute('aria-pressed', choice.textContent === text);
@@ -194,6 +235,7 @@ export class Editor {
       update();
       source.oninput = () => {
         block.english = source.value;
+        this.refreshBlanks();
         region.setAttribute('aria-label', `${i+1}. ${block.english}`);
         this.dirty = true;
         update();
@@ -232,6 +274,7 @@ export class Editor {
       card.addEventListener('focusin', () => this.select(block));
       $('cards').append(card);
     });
+    this.refreshBlanks();
     this.select(this.selected);
   }
 

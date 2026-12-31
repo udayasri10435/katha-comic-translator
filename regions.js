@@ -38,6 +38,20 @@ export function boxes(data, width, height, w, h) {
   return result;
 }
 
+// Only repair a split at a detected line break. Keep stutters and common
+// hyphenated prefixes such as "W-WAIT" and "SELF-DEFENSE".
+export function joinLines(lines) {
+  let text = '';
+  for (const line of lines) {
+    const split = text.match(/([a-z]+)-$/i);
+    if (split && /^[a-z]/i.test(line.text)) {
+      if (!/^(?:[a-z]|non|self|well|ex)$/i.test(split[1])) text = text.slice(0,-1);
+    } else if (text) text += ' ';
+    text += line.text;
+  }
+  return text;
+}
+
 export function groupLines(lines) {
   const groups = [];
   for (const line of lines.sort((a,b) => a.cy-b.cy || a.x-b.x)) {

@@ -108,6 +108,8 @@ canvas{display:block;width:100%}
 .region.active .handle{display:block}
 .drawing .region{pointer-events:none}
 #hint{font-size:14px;padding:0 16px 14px;color:var(--muted)}
+#fill-blanks{margin:0 14px 14px;padding:9px 12px;font-size:15px;background:#fff3bb;flex:none}
+#fill-blanks:hover{background:var(--yellow)}
 .aside-top h2{font-size:23px;letter-spacing:-.6px}
 #add{font-size:14px;padding:8px;gap:4px}
 #add svg,.remove svg{width:17px;height:17px}

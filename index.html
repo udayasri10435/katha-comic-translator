@@ -148,6 +148,10 @@
           <button class="outline" id="add"><svg><use href="#plus"/></svg><span data-si="බුබුළක් එක් කරන්න">Add bubble</span></button>
         </div>
         <p id="hint"></p>
+        <button id="fill-blanks" class="outline" hidden>
+          <span data-si="සියලු හිස් පේළි පරිවර්තනය කරන්න">Translate all blank lines</span>
+          <span id="blank-count"></span>
+        </button>
         <div id="cards"></div>
       </aside>
     </div>
@@ -229,7 +233,7 @@
   <form method="dialog">
     <h2 id="model-title" data-si="සම්පූර්ණ පරිවර්තකය බාගන්නද?">Download the full translator?</h2>
     <p data-si="මෙම පිටුවේ දෙබස් කිහිපයක් සඳහා අමතර පරිවර්තකය අවශ්‍යයි. Hugging Face වෙතින් 920 MB පමණ බාගත වේ. Wi-Fi සහ පරිගණකයක් භාවිතය වඩාත් සුදුසුයි.">Some dialogue needs the full Sinhala model. The first download from Hugging Face is about 920 MB. A computer and Wi-Fi are recommended.</p>
-    <p data-si="ඔබේ පිටු සහ දෙබස් මෙම උපාංගයේම පවතී. දැන් මඟ හැරියොත් සුපුරුදු දෙබස් පරිවර්තනය වේ. ඉතිරි කොටස් අතින් පුරවන්න හෝ පසුව පරිවර්තනය කරන්න.">Your pages and text stay on this device. If you skip, common phrases still translate. Fill blank lines yourself or press Translate later.</p>
+    <p data-si="ඔබේ පිටු සහ දෙබස් මෙම උපාංගයේම පවතී. දැන් මඟ හැරියොත් සුපුරුදු දෙබස් පරිවර්තනය වේ. පසුව “සියලු හිස් පේළි පරිවර්තනය කරන්න” තෝරන්න හෝ පේළි අතින් පුරවන්න.">Your pages and text stay on this device. If you skip, common phrases still translate. You can select “Translate all blank lines” later or fill them in yourself.</p>
     <div class="model-actions">
       <button class="outline" value="skip" data-si="දැනට මඟ හරින්න">Skip for now</button>
       <button class="primary" value="download" data-si="බාගන්න">Download &amp; translate</button>
